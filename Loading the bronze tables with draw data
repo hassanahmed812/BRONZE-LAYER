@@ -1,0 +1,31 @@
+TRUNCATE TABLE  Bronze_Customers
+BULK INSERT Bronze_Customers
+FROM 'C:\Users\user\Downloads\customers_500.csv'
+WITH (
+       FIRSTROW = 2,
+       FIELDTERMINATOR = ',',
+       TABLOCK
+    )  
+
+
+TRUNCATE TABLE  Bronze_products;
+BULK INSERT Bronze_products
+FROM 'C:\Users\user\Downloads\products_500.csv'
+WITH (
+       FIRSTROW = 2,
+       FIELDTERMINATOR = ',',
+       TABLOCK
+    )
+
+TRUNCATE TABLE  Bronze_orders;
+BULK INSERT Bronze_orders
+FROM 'C:\Users\user\Downloads\orders_500.csv'
+WITH (
+       FIRSTROW = 2,
+       FIELDTERMINATOR = ',',
+       TABLOCK
+    )
+
+
+
+TRUNCATE TABLE  Bronze_or
