@@ -1,0 +1,56 @@
+USE MyDatabase
+IF OBJECT_ID ('Bronze_Customers', 'U') IS NOT NULL
+DROP TABLE Bronze_Customers;
+
+CREATE TABLE Bronze_Customers(
+  customer_id NVARCHAR (10),
+  full_name NVARCHAR (50),
+  email NVARCHAR (50),
+  phone NVARCHAR (20),
+  country NVARCHAR (50),
+  city NVARCHAR (50),
+  signup_date NVARCHAR (20),
+  loyalty_tier NVARCHAR (50),
+)
+
+IF OBJECT_ID ('Bronze_products', 'U') IS NOT NULL
+DROP TABLE Bronze_products;
+
+CREATE TABLE Bronze_products(
+   product_id NVARCHAR (20),
+   sku NVARCHAR (20),
+   product_name NVARCHAR (50),
+   category NVARCHAR (50),
+   brand NVARCHAR (50),
+   unit_cost NVARCHAR (10),
+   list_price NVARCHAR  (10),
+   is_active NVARCHAR (10),
+   updated_at NVARCHAR (50)
+)
+
+IF OBJECT_ID ('Bronze_order_details', 'U') IS NOT NULL
+DROP TABLE Bronze_order_details;
+
+CREATE TABLE Bronze_order_details(
+    order_detail_id NVARCHAR (10),
+    order_id NVARCHAR (10),
+    product_id NVARCHAR (10),
+    quantity NVARCHAR (10),
+    unit_price NVARCHAR (20),
+    discount_pct NVARCHAR (20),
+    line_total NVARCHAR (20)
+)
+
+IF OBJECT_ID ('Bronze_orders', 'U') IS NOT NULL
+DROP TABLE Bronze_orders;
+CREATE TABLE Bronze_orders (
+    order_id NVARCHAR (10),
+    customer_id NVARCHAR (10),
+    order_date NVARCHAR (50),
+    order_status NVARCHAR (50),
+    payment_method NVARCHAR (50),
+    currency NVARCHAR (10),
+    shipping_country NVARCHAR (50),
+    promo_code NVARCHAR (50),
+    updated_at NVARCHAR (50)
+)
